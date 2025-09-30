@@ -42,7 +42,7 @@ if meses:
     df_filtrado = df_filtrado[df_filtrado["AnoMes_pred"].isin(meses)]
 
 # --- Renomear colunas para exibição ---
-df_exibir = df_filtrado.rename(columns={
+df_exibir = df_filtrado.drop(columns=["AnoMes"]).rename(columns={
     "CardCode_x": "Cliente",
     "itemcode": "Produto",
     "AnoMes_pred": "Ano/Mês",
