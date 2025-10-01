@@ -9,7 +9,7 @@ st.title("Previsão de Demanda e Gestão de Estoque")
 # --- Carregar CSV ---
 df_resultados = pd.read_csv("resultados_previstos_vs_reais.csv")
 df_resultados = df_resultados[df_resultados["AnoMes"] != "2025-06"]
-clientes_ruins = ["C000212", "C000275", "C000898", "C00011103"] 
+clientes_ruins = ["C000212", "C000275", "C000898", "C00011103","C000320"] 
 df_resultados = df_resultados[~df_resultados["CardCode_x"].isin(clientes_ruins)] 
 
 # --- Filtros ---
@@ -56,11 +56,30 @@ st.dataframe(df_exibir, use_container_width=True)
 
 
 # --- Estatísticas básicas ---
+# --- Estatísticas básicas ---
 if not df_filtrado.empty:
     st.subheader("📈 Estatísticas do Filtro")
+
+    # MAE
     mae = (df_filtrado['y_true'] - df_filtrado['y_pred']).abs().mean()
+
+    # Totais
+    total_real = df_filtrado['y_true'].sum()
+    total_previsto = df_filtrado['y_pred'].sum()
+
+    # Média do realizado por mês
+    media_real_mes = df_filtrado.groupby("AnoMes_pred")['y_true'].mean().mean()
+
+    # % Erro relativo à média mensal
+    perc_erro = (mae / media_real_mes) * 100 if media_real_mes > 0 else 0
+
+    # Mostrar estatísticas
     st.write(f"Total de registros: {len(df_filtrado)}")
+    st.write(f"Total Real: {total_real:,.0f}")
+    st.write(f"Total Previsto: {total_previsto:,.0f}")
     st.write(f"MAE médio: {mae:.2f}")
+    st.write(f"Erro Relativo (%): {perc_erro:.2f}%")
+
 else:
     st.warning("⚠️ Nenhum registro encontrado com esse filtro!")
 
