@@ -72,13 +72,14 @@ if not df_filtrado.empty:
 
     # % Erro relativo à média mensal
     perc_erro = (mae / media_real_mes) * 100 if media_real_mes > 0 else 0
-
+    assertividade = 100 - perc_erro 
     # Mostrar estatísticas
     st.write(f"Total de registros: {len(df_filtrado)}")
     st.write(f"Total Real: {total_real:,.0f}")
     st.write(f"Total Previsto: {total_previsto:,.0f}")
     st.write(f"MAE médio: {mae:.2f}")
-    st.write(f"Erro Relativo (%): {perc_erro:.2f}%")
+    # st.write(f"Erro Relativo (%): {perc_erro:.2f}%")
+    st.write(f"Assertividade: {assertividade:.2f}%")
 
 else:
     st.warning("⚠️ Nenhum registro encontrado com esse filtro!")
